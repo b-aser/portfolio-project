@@ -9,14 +9,11 @@ import { Users } from '@/collections/Users'
 import { s3Storage } from '@payloadcms/storage-s3'
 
 function getS3PublicBaseUrl(): string {
-  const custom = process.env.S3_PUBLIC_URL?.replace(/\/$/, '')
-  if (custom) return custom
+  const endpoint = process.env.AWS_ENDPOINT_URL_S3?.replace(/\/$/, '')
+  const bucket = process.env.AWS_S3_BUCKET
+  if (!endpoint || !bucket) return ''
 
-  const bucket = process.env.S3_BUCKET
-  const region = process.env.S3_REGION
-  if (!bucket || !region) return ''
-
-  return `https://${bucket}.s3.${region}.amazonaws.com`
+  return `${endpoint}/${bucket}`
 }
 
 function buildS3FileUrl({
@@ -31,7 +28,8 @@ function buildS3FileUrl({
   const base = getS3PublicBaseUrl()
   if (!base) return ''
 
-  const key = prefix ? `${prefix}/${filename}` : filename
+  const encodedFilename = encodeURIComponent(filename)
+  const key = prefix ? `${prefix.replace(/\/$/, '')}/${encodedFilename}` : encodedFilename
   return `${base}/${key}`
 }
 
@@ -55,21 +53,23 @@ export default buildConfig({
     s3Storage({
       collections: {
         media: {
-          // Serve files directly from S3 instead of proxying through Payload (/api/...).
+          // Serve files directly from Neon Object Storage instead of proxying through Payload (/api/...).
           disablePayloadAccessControl: true,
           generateFileURL: ({ filename, prefix }) =>
             buildS3FileUrl({ filename, prefix }),
         },
       },
-      bucket: process.env.S3_BUCKET || '',
+      bucket: process.env.AWS_S3_BUCKET || '',
       config: {
         credentials: {
-          accessKeyId: process.env.S3_ACCESS_KEY_ID || '',
-          secretAccessKey: process.env.S3_SECRET_ACCESS_KEY || '',
+          accessKeyId: process.env.AWS_ACCESS_KEY_ID || '',
+          secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY || '',
         },
-        region: process.env.S3_REGION || '',
-        // Only set for S3-compatible providers (R2, MinIO). Omit for standard AWS S3.
-        ...(process.env.S3_ENDPOINT ? { endpoint: process.env.S3_ENDPOINT } : {}),
+        region: process.env.AWS_REGION || '',
+        endpoint: process.env.AWS_ENDPOINT_URL_S3 || undefined,
+        // Neon Object Storage requires path-style addressing.
+        forcePathStyle: true,
+        requestChecksumCalculation: 'WHEN_REQUIRED',
       },
     }),
   ],

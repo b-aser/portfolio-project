@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { SiteFooter } from "@/components/Blog/SiteFooter";
 import { SiteHeader, SiteHeaderFallback } from "@/components/Blog/SiteHeader";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { MicrosoftClarity } from "@/components/MicrosoftClarity";
 import "./globals.css";
 import { Background } from "@/components/Background";
 
@@ -46,6 +47,7 @@ export default function RootLayout({
         suppressHydrationWarning
         className={`${geistSans.variable} ${geistMono.variable} ${openSans.variable} ${montserrat.variable} min-h-full flex flex-col bg-background text-foreground antialiased`}
       >
+        <MicrosoftClarity projectId={process.env.PROJECT_ID} />
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
