@@ -4,15 +4,15 @@ import { motion } from "framer-motion";
 import { SectionLabel } from "../SectionLabel";
 
 const groups = [
-  { label: "Code", items: ["React", "TypeScript", "Next.js", "Node", "Supabase", "Postgres", "Tailwind"] },
+  { label: "Code", items: ["React", "TypeScript", "Next.js", "Node", "Neon", "Postgres", "Tailwind"] },
   { label: "Design", items: ["Figma", "Illustrator", "Photoshop", "Framer", "Affinity"] },
   { label: "Automation", items: ["n8n", "Zapier", "Make", "OpenAI", "Webhooks", "REST APIs"] },
   { label: "Ops", items: ["Notion", "ClickUp", "Slack", "Linear", "Google Workspace"] },
 ];
 
 const marquee = [
-  "React", "n8n", "TypeScript", "Figma", "Supabase", "OpenAI", "Tailwind", "Notion",
-  "Postgres", "Framer", "Node", "Zapier", "Stripe", "Make", "Vite",
+  "React", "n8n", "TypeScript", "Figma", "Neon", "OpenAI", "Tailwind", "Next.js",
+  "Postgres", "Framer", "Node", "Zapier", "Make",
 ];
 
 export function Stack() {

@@ -45,7 +45,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body
         suppressHydrationWarning
-        className={`${geistSans.variable} ${geistMono.variable} ${openSans.variable} ${montserrat.variable} min-h-full flex flex-col bg-background text-foreground antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${openSans.variable} ${montserrat.variable} min-h-full flex flex-col overflow-x-clip bg-background text-foreground antialiased`}
       >
         <MicrosoftClarity projectId={process.env.PROJECT_ID} />
         <ThemeProvider

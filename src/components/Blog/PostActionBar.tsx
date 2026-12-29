@@ -43,7 +43,7 @@ function ActionButton({
       disabled={disabled}
       aria-label={label}
       className={cn(
-        'inline-flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground disabled:pointer-events-none disabled:opacity-50',
+        'inline-flex min-h-10 min-w-10 items-center justify-center gap-1.5 rounded-md px-1.5 text-muted-foreground transition-colors hover:bg-accent/60 hover:text-foreground disabled:pointer-events-none disabled:opacity-50',
         className,
       )}
     >
@@ -118,17 +118,22 @@ export function PostActionBar({
   }
 
   return (
-    <div className="my-4 flex items-center justify-between border-y border-border py-3">
-      <div className="flex items-center gap-5 sm:gap-6">
+    <div className="my-4 flex items-center justify-between gap-2 border-y border-border py-2">
+      <div className="flex items-center gap-2 sm:gap-5">
 
         {/* if the blog is liked alredy clinking the second time it will be unliked */}
 
         <ActionButton
-          label="Like"
+          label={liked ? 'Unlike' : 'Like'}
           onClick={handleLike}
           disabled={liking}
+          className={liked ? 'text-foreground' : undefined}
         >
-          {liked ? <HandsClapping className="size-5 text-black fill-black" weight="fill" /> : <HandsClapping className="size-5" weight="regular" color="currentColor" />}
+          {liked ? (
+            <HandsClapping className="size-5 text-foreground" weight="fill" />
+          ) : (
+            <HandsClapping className="size-5" weight="regular" color="currentColor" />
+          )}
           <span className="text-sm tabular-nums">{formatCount(likes)}</span>
         </ActionButton>
 
@@ -138,9 +143,8 @@ export function PostActionBar({
         </ActionButton>
       </div>
 
-      <div className="flex items-center gap-4 sm:gap-5">
-
-        <div className="relative mx-4">
+      <div className="flex items-center gap-2 sm:gap-4">
+        <div className="relative flex items-center pr-3 sm:pr-4">
           <ActionButton
             label={
               !supported
@@ -164,7 +168,7 @@ export function PostActionBar({
           <Badge
             variant="secondary"
             aria-hidden
-            className="pointer-events-none absolute -right-7 -top-2 z-10 h-4 border-border px-1.5 py-0 text-[10px] font-semibold leading-4"
+            className="pointer-events-none absolute -top-1 right-0 z-10 h-4 border-border px-1.5 py-0 text-[10px] font-semibold leading-4"
           >
             Beta
           </Badge>

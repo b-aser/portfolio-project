@@ -65,30 +65,31 @@ export default async function BlogPostPage({ params }: Props) {
   )
 
   return (
-    <main className="mx-auto max-w-3xl px-6 py-12">
+    <main className="mx-auto w-full max-w-3xl px-4 py-6 sm:px-6 sm:py-10">
         <Link
           href="/blog"
-          className="text-sm text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-300"
+          className="inline-flex items-center gap-1 py-1 text-sm text-zinc-500 transition-colors hover:text-zinc-800 dark:hover:text-zinc-300"
         >
           ← All posts
         </Link>
 
-        <article className="mt-8">
-
-
-         
-          <h1 className="my-2 font-serif text-4xl font-semibold tracking-tight">{post.title}</h1>
+        <article className="mt-5 sm:mt-8">
+          <h1 className="my-2 break-words font-serif text-2xl font-semibold leading-tight tracking-tight sm:text-4xl">
+            {post.title}
+          </h1>
           {post.excerpt && (
-            <p className="text-lg leading-relaxed text-muted-foreground italic">{post.excerpt}</p>
+            <p className="text-base leading-relaxed italic text-muted-foreground sm:text-lg">
+              {post.excerpt}
+            </p>
           )}
 
-          <div className="my-2 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+          <div className="my-3 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-xs text-muted-foreground sm:text-sm">
             {authorAvatar?.url && (
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={authorAvatar.url}
                 alt={typeof author === 'object' && author?.name ? author.name : 'Author'}
-                className="h-10 w-10 rounded-full object-cover"
+                className="h-8 w-8 rounded-full object-cover sm:h-10 sm:w-10"
               />
             )}
             {typeof author === 'object' && author?.name && (
@@ -122,7 +123,7 @@ export default async function BlogPostPage({ params }: Props) {
 
           
           {image?.url && (
-            <div className="mt-8 aspect-[2/1] overflow-hidden rounded-lg bg-zinc-100 dark:bg-zinc-900">
+            <div className="mt-6 aspect-[16/9] overflow-hidden rounded-lg bg-zinc-100 sm:mt-8 sm:aspect-[2/1] dark:bg-zinc-900">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={image.url}
@@ -131,14 +132,14 @@ export default async function BlogPostPage({ params }: Props) {
               />
             </div>
           )}
-          <div className="mt-10 font-sans">
+          <div className="mt-8 min-w-0 font-sans sm:mt-10">
             <RichText data={post.content as SerializedEditorState} />
           </div>
         </article>
 
         <section
           id="comments"
-          className="mt-16 border-t border-border pt-12 scroll-mt-8"
+          className="mt-12 scroll-mt-4 border-t border-border pt-8 sm:mt-16 sm:scroll-mt-8 sm:pt-12"
         >
           <h2 className="text-xl font-semibold">
             Comments {comments.length > 0 && `(${comments.length})`}

@@ -34,7 +34,7 @@ export function CommentForm({ postId, postSlug }: Props) {
             name="authorName"
             required
             maxLength={120}
-            className="mt-1 w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-950"
+            className="mt-1 w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-base sm:text-sm dark:border-zinc-700 dark:bg-zinc-950"
           />
         </label>
         <label className="block">
@@ -45,7 +45,7 @@ export function CommentForm({ postId, postSlug }: Props) {
             name="authorEmail"
             type="email"
             required
-            className="mt-1 w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-950"
+            className="mt-1 w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-base sm:text-sm dark:border-zinc-700 dark:bg-zinc-950"
           />
         </label>
       </div>
@@ -59,14 +59,14 @@ export function CommentForm({ postId, postSlug }: Props) {
           required
           rows={4}
           maxLength={5000}
-          className="mt-1 w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-950"
+          className="mt-1 w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-base sm:text-sm dark:border-zinc-700 dark:bg-zinc-950"
         />
       </label>
 
       <button
         type="submit"
         disabled={pending}
-        className="rounded-md bg-zinc-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-60 dark:bg-zinc-100 dark:text-zinc-900"
+        className="w-full rounded-md bg-zinc-900 px-5 py-2.5 text-sm font-medium text-white transition-opacity disabled:opacity-60 sm:w-auto dark:bg-zinc-100 dark:text-zinc-900"
       >
         {pending ? 'Sending…' : 'Post comment'}
       </button>

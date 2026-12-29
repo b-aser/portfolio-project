@@ -19,7 +19,7 @@ export default async function BlogIndexPage({ searchParams }: Props) {
   const initialSort = isBlogSort(params.sort) ? params.sort : 'latest'
 
   return (
-    <main className="mx-auto max-w-3xl px-6 py-8">
+    <main className="mx-auto w-full max-w-3xl px-4 py-6 sm:px-6 sm:py-8">
       <Suspense fallback={<p className="text-sm text-muted-foreground">Loading posts…</p>}>
         <BlogPostList posts={posts} initialSort={initialSort} />
       </Suspense>

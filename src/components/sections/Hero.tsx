@@ -130,7 +130,7 @@ export function Hero() {
                     <span className="text-primary">$</span> ls ./skills
                   </div>
                   <div className="text-foreground/80">
-                    react · ts · n8n · figma · supabase · node · tailwind
+                    nextjs · ts · n8n · figma · neon · better-auth · node · tailwind
                   </div>
                   <div>
                     <span className="text-primary">$</span> status

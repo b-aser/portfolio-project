@@ -61,7 +61,7 @@ export function ShareMenu({ postTitle, triggerClassName }: Props) {
   useEffect(() => {
     if (!open) return
 
-    const handlePointerDown = (event: MouseEvent) => {
+    const handlePointerDown = (event: PointerEvent) => {
       if (rootRef.current?.contains(event.target as Node)) return
       setOpen(false)
     }
@@ -70,10 +70,10 @@ export function ShareMenu({ postTitle, triggerClassName }: Props) {
       if (event.key === 'Escape') setOpen(false)
     }
 
-    document.addEventListener('mousedown', handlePointerDown)
+    document.addEventListener('pointerdown', handlePointerDown)
     document.addEventListener('keydown', handleKeyDown)
     return () => {
-      document.removeEventListener('mousedown', handlePointerDown)
+      document.removeEventListener('pointerdown', handlePointerDown)
       document.removeEventListener('keydown', handleKeyDown)
     }
   }, [open])
@@ -104,7 +104,7 @@ export function ShareMenu({ postTitle, triggerClassName }: Props) {
         aria-controls={open ? menuId : undefined}
         onClick={() => setOpen((value) => !value)}
         className={cn(
-          'inline-flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground',
+          'inline-flex min-h-10 min-w-10 items-center justify-center gap-1.5 rounded-md px-1.5 text-muted-foreground transition-colors hover:bg-accent/60 hover:text-foreground',
           triggerClassName,
         )}
       >
@@ -115,7 +115,7 @@ export function ShareMenu({ postTitle, triggerClassName }: Props) {
         <div
           id={menuId}
           role="menu"
-          className="absolute right-0 top-full z-50 mt-3 w-56 rounded-lg border border-zinc-200 bg-white py-1 shadow-lg dark:border-zinc-700 dark:bg-zinc-900"
+          className="absolute right-0 top-full z-50 mt-2 w-56 max-w-[calc(100vw-2rem)] rounded-lg border border-zinc-200 bg-white py-1 shadow-lg dark:border-zinc-700 dark:bg-zinc-900"
         >
           <div
             className="absolute -top-1.5 right-3 size-3 rotate-45 border-l border-t border-zinc-200 bg-white dark:border-zinc-700 dark:bg-zinc-900"

@@ -50,16 +50,33 @@ export function BlogPostList({
 
   return (
     <div>
-      <div className="mb-6 flex justify-end">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3 sm:mb-8">
+        <div className="flex items-center gap-2 text-sm text-muted-foreground">
+          <span>
+            {visiblePosts.length === posts.length
+              ? `${posts.length} ${posts.length === 1 ? 'post' : 'posts'}`
+              : `${visiblePosts.length} of ${posts.length} posts`}
+          </span>
+          {query && (
+            <button
+              type="button"
+              onClick={clearSearch}
+              className="rounded px-1.5 py-0.5 text-xs font-medium text-foreground underline underline-offset-4 hover:bg-accent"
+            >
+              Clear
+            </button>
+          )}
+        </div>
+
         <label className="flex items-center gap-2 text-sm text-zinc-700 dark:text-zinc-300">
-          <span className="font-medium">Sort by</span>
+          <span className="font-medium">Sort</span>
           <select
             value={sort}
             onChange={(event) => {
               const value = event.target.value
               if (isBlogSort(value)) setSort(value)
             }}
-            className="rounded-md border border-zinc-300 bg-white px-3 py-1.5 text-sm dark:border-zinc-700 dark:bg-zinc-950"
+            className="h-9 rounded-md border border-zinc-300 bg-white px-3 py-1.5 text-base sm:text-sm dark:border-zinc-700 dark:bg-zinc-950"
           >
             {BLOG_SORT_OPTIONS.map((option) => (
               <option key={option.value} value={option.value}>
@@ -70,14 +87,8 @@ export function BlogPostList({
         </label>
       </div>
 
-      <p className="mb-8 text-sm text-muted-foreground">
-        {visiblePosts.length === posts.length
-          ? `${posts.length} ${posts.length === 1 ? 'post' : 'posts'}`
-          : `${visiblePosts.length} of ${posts.length} posts`}
-      </p>
-
       {visiblePosts.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-zinc-300 p-10 text-center dark:border-zinc-700">
+        <div className="rounded-lg border border-dashed border-zinc-300 p-6 text-center sm:p-10 dark:border-zinc-700">
           <p className="text-zinc-600 dark:text-zinc-400">
             No posts match your search.
           </p>
@@ -85,7 +96,7 @@ export function BlogPostList({
             <button
               type="button"
               onClick={clearSearch}
-              className="mt-3 text-sm font-medium text-foreground underline-offset-4 hover:underline"
+              className="mt-3 inline-flex min-h-9 items-center rounded-md px-3 text-sm font-medium text-foreground underline-offset-4 hover:underline"
             >
               Clear search
             </button>
@@ -95,7 +106,7 @@ export function BlogPostList({
         <>
           <PostCard post={visiblePosts[0]} showMeta variant="featured" />
           {visiblePosts.length > 1 && (
-            <div className="mt-12 grid gap-10 sm:grid-cols-2">
+            <div className="mt-10 grid gap-8 sm:mt-12 sm:grid-cols-2 sm:gap-10">
               {visiblePosts.slice(1).map((post) => (
                 <PostCard key={post.id} post={post} showMeta variant="grid" />
               ))}

@@ -76,26 +76,26 @@ export function CommentList({ comments, postSlug }: Props) {
 
   return (
     <>
-      <ul className="mt-8 space-y-8">
+      <ul className="mt-6 space-y-6 sm:mt-8 sm:space-y-8">
         {visibleComments.map((comment) => (
           <li
             key={comment.id}
-            className="border-l-2 border-zinc-200 pl-4 dark:border-zinc-700"
+            className="min-w-0 border-l-2 border-zinc-200 pl-3.5 sm:pl-4 dark:border-zinc-700"
           >
-            <div className="flex items-start justify-between gap-4">
-              <p className="font-medium">{comment.authorName}</p>
+            <div className="flex items-start justify-between gap-3">
+              <p className="min-w-0 break-words font-medium">{comment.authorName}</p>
               {deletableIds.has(comment.id) && (
                 <button
                   type="button"
                   onClick={() => handleDelete(comment.id)}
                   disabled={deletingId === comment.id}
-                  className="shrink-0 text-sm text-zinc-500 hover:text-red-600 disabled:opacity-50 dark:hover:text-red-400"
+                  className="shrink-0 py-0.5 text-sm text-zinc-500 hover:text-red-600 disabled:opacity-50 dark:hover:text-red-400"
                 >
                   {deletingId === comment.id ? 'Deleting…' : 'Delete'}
                 </button>
               )}
             </div>
-            <p className="mt-2 whitespace-pre-wrap text-zinc-700 dark:text-zinc-300">
+            <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-relaxed text-zinc-700 sm:text-base dark:text-zinc-300">
               {comment.body}
             </p>
           </li>
@@ -105,7 +105,7 @@ export function CommentList({ comments, postSlug }: Props) {
         <button
           type="button"
           onClick={() => setExpanded((value) => !value)}
-          className="mt-4 text-sm font-medium text-zinc-900 underline-offset-4 hover:underline dark:text-zinc-100"
+          className="mt-4 inline-flex min-h-9 items-center text-sm font-medium text-zinc-900 underline-offset-4 hover:underline dark:text-zinc-100"
         >
           {expanded
             ? 'Show less'
